@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gentleman's Cut | Barbearia Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #B8860B; /* Dourado Velho */
+            --bg-dark: #1A1A1A;
+            --bg-light: #F5F5F5;
+            --text-white: #FFFFFF;
+            --text-muted: #CCCCCC;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-dark); color: var(--text-white); line-height: 1.6; }
+
+        /* Header & Nav */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.8);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.5rem; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+        .btn-agendar { background: var(--primary); color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=1600') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin-bottom: 30px; color: var(--text-muted); }
+
+        /* Section Global */
+        section { padding: 80px 10%; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; text-align: center; margin-bottom: 50px; color: var(--primary); }
+
+        /* Sobre Nós */
+        .sobre { background: white; color: #333; display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .sobre-img { flex: 1; min-width: 300px; border: 10px solid var(--bg-light); }
+        .sobre-img img { width: 100%; height: auto; border-radius: 5px; }
+        .sobre-texto { flex: 1; min-width: 300px; }
+
+        /* Serviços (Tabela) */
+        .servicos-table { width: 100%; border-collapse: collapse; margin-top: 30px; background: #222; }
+        .servicos-table th, .servicos-table td { padding: 20px; border-bottom: 1px solid #444; text-align: left; }
+        .servicos-table th { color: var(--primary); text-transform: uppercase; }
+
+        /* Galeria */
+        .galeria-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .galeria-grid img { width: 100%; height: 300px; object-fit: cover; border-radius: 5px; transition: 0.5s; cursor: pointer; }
+        .galeria-grid img:hover { transform: scale(1.05); filter: grayscale(50%); }
+
+        /* Footer */
+        footer { background: #000; padding: 50px 10%; text-align: center; border-top: 2px solid var(--primary); }
+        .footer-info { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; }
+        .footer-bottom { margin-top: 40px; font-size: 0.8rem; color: #666; }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav { display: none; } /* Esconde nav simples em mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">THE GENTLEMAN'S CUT</div>
+        <nav>
+            <a href="#sobre">SOBRE</a>
+            <a href="#servicos">SERVIÇOS</a>
+            <a href="#galeria">GALERIA</a>
+            <a href="#" class="btn-agendar">AGENDAR HORÁRIO</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>MAIS QUE UM CORTE, UMA EXPERIÊNCIA.</h1>
+        <p>Tradição e modernidade para o homem que valoriza sua imagem e o seu tempo.</p>
+        <a href="#" class="btn-agendar" style="padding: 15px 40px; font-size: 1.1rem;">QUERO AGENDAR</a>
+    </section>
+
+    <section id="sobre" class="sobre">
+        <div class="sobre-img">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=800" alt="Barbeiro trabalhando">
+        </div>
+        <div class="sobre-texto">
+            <h2>SOBRE NÓS</h2>
+            <p>Localizada no coração da cidade, nossa barbearia é um refúgio para quem busca excelência. Aqui, cada detalhe é pensado para proporcionar conforto, desde o café artesanal até a toalha quente finalizadora.</p>
+            <br>
+            <p><strong>Missão:</strong> Elevar a autoestima masculina com técnica e estilo.</p>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <h2>NOSSOS SERVIÇOS</h2>
+        <table class="servicos-table">
+            <thead>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Descrição</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Corte Clássico</td>
+                    <td>Tesoura ou máquina, finalizado com pomada premium.</td>
+                    <td>R$ 60,00</td>
+                </tr>
+                <tr>
+                    <td>Barba de Mestre</td>
+                    <td>Ritual com toalha quente e óleo hidratante.</td>
+                    <td>R$ 45,00</td>
+                </tr>
+                <tr>
+                    <td>Combo Premium</td>
+                    <td>Cabelo + Barba + Lavagem Relaxante.</td>
+                    <td>R$ 95,00</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="galeria">
+        <h2>GALERIA DE ESTILO</h2>
+        <div class="galeria-grid">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&q=80&w=600" alt="Corte 1">
+            <img src="https://images.unsplash.com/photo-1593702288056-fb7a454c0723?auto=format&fit=crop&q=80&w=600" alt="Corte 2">
+            <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&q=80&w=600" alt="Corte 3">
+            <img src="https://images.unsplash.com/photo-1622286332618-f2802b3c5463?auto=format&fit=crop&q=80&w=600" alt="Corte 4">
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-info">
+            <div>
+                <h3 style="color:var(--primary)">Onde estamos</h3>
+                <p>Rua dos Barbeiros, 222 - Centro</p>
+                <p>São Paulo - SP</p>
+            </div>
+            <div>
+                <h3 style="color:var(--primary)">Horários</h3>
+                <p>Segunda a Sexta: 09h às 20h</p>
+                <p>Sábado: 08h às 18h</p>
+            </div>
+            <div>
+                <h3 style="color:var(--primary)">Contato</h3>
+                <p>WhatsApp: (11) 99999-9999</p>
+                <p>Instagram: @gentlemanscut</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 The Gentleman's Cut - Todos os direitos reservados.
+        </div>
+    </footer>
+
+</body>
+</html>
